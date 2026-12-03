@@ -140,6 +140,11 @@ document.addEventListener('DOMContentLoaded',()=>{
         const percentage=table.percentages[incomeIndex][interestIndex];
         const maxMonthlyBeforeCredit=annualIncome/12*percentage;
         const creditLimit=Number(document.querySelector('#credit-limit').value)||0;
+        const ownCapital=Number(document.querySelector('#own-capital').value)||0;
+        if(!Number.isFinite(ownCapital)||ownCapital<0||ownCapital>100000000){
+          feedback.textContent='Vul een geldig bedrag aan eigen vermogen in tussen € 0 en € 100.000.000.';
+          return;
+        }
         const creditCorrection=creditLimit*0.02;
         const monthlyPayment=Math.max(0,maxMonthlyBeforeCredit-creditCorrection);
         const monthlyRate=selectedInterest/12;
@@ -162,6 +167,9 @@ document.addEventListener('DOMContentLoaded',()=>{
         document.querySelector('#result-loan').textContent=euro.format(incomeBasedLoan);
         document.querySelector('#result-total-equation').textContent=`${euro.format(incomeBasedLoan)} + ${euro.format(labelAllowance)} extra op basis van energielabel + ${euro.format(energySavingAllowance)} voor energiebesparende maatregelen = ${euro.format(totalLoan)}`;
         document.querySelector('#result-total-loan').textContent=euro.format(totalLoan);
+        const totalBudget=totalLoan+ownCapital;
+        document.querySelector('#result-budget-equation').textContent=`${euro.format(totalLoan)} indicatieve hypotheek + ${euro.format(ownCapital)} eigen vermogen = ${euro.format(totalBudget)}`;
+        document.querySelector('#result-budget').textContent=euro.format(totalBudget);
         document.querySelector('#result-breakdown').textContent=`Voor het financieringslastpercentage is het inkomen naar boven afgerond op ${euro.format(table.incomes[incomeIndex])}. De toetsrente is ${new Intl.NumberFormat('nl-NL',{style:'percent',maximumFractionDigits:1}).format(selectedInterest)} en de gekozen looptijd is ${termMonths/12} jaar.`;
         results.hidden=false;
       }catch(error){

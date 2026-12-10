@@ -156,6 +156,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     const panel=chat.querySelector('[data-chat-panel]');
     const toggle=chat.querySelector('[data-chat-toggle]');
     const close=chat.querySelector('[data-chat-close]');
+    const header=chat.querySelector('.novi-chat-header');
+    const reset=document.createElement('button');
+    reset.type='button';
+    reset.className='novi-chat-reset';
+    reset.textContent='Nieuw gesprek';
+    reset.setAttribute('aria-label','Chat wissen en opnieuw beginnen');
+    reset.title='Chat wissen en opnieuw beginnen';
+    header.insertBefore(reset,close);
     const STORAGE_KEY='novi-chat-session-v2';
     let conversation=[];
     try{
@@ -191,6 +199,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     };
     toggle.addEventListener('click',()=>setOpen(panel.hidden));
     close.addEventListener('click',()=>setOpen(false));
+    reset.addEventListener('click',()=>{
+      conversation=[];
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(error){}
+      renderConversation();
+      input.value='';
+      input.focus();
+    });
 
     const topicOf=text=>{
       const q=text.toLowerCase();

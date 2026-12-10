@@ -203,8 +203,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     };
     const answer=question=>{
       const q=question.toLowerCase();
-      const previousUser=conversation.filter(item=>item.kind==='user').slice(-2);
-      const previousTopic=previousUser.length?topicOf(previousUser[previousUser.length-1].text):'';
+      const previousUser=conversation.filter(item=>item.kind==='user');
+      const previousTopic=previousUser.length>1?topicOf(previousUser[previousUser.length-2].text):'';
       const followUp=/^(waarom|hoezo|hoe dan|wat bedoel je|vertel meer|kun je dat uitleggen|en dan|en als dat|wat als|dus|ok[eé]?|ja|nee|duidelijk)[?!., ]*$/i.test(question.trim());
       if(followUp&&previousTopic==='beleggen') return 'Ik doelde op de risico’s van beleggen: je inleg is niet gegarandeerd. De waarde kan schommelen en je kunt verlies maken. Door je beleggingen te spreiden en een lange horizon te hanteren kun je risico’s beheersen, maar niet uitsluiten. Welk onderdeel wil je verder uitdiepen?';
       if(followUp&&previousTopic==='hypotheek') return 'Ik bedoelde dat je leencapaciteit afhangt van meerdere factoren, zoals inkomen, rente, looptijd en financiële verplichtingen. Ook eigen geld kan invloed hebben op het totale budget voor een woning. Wil je meer weten over de berekening of over eigen vermogen?';

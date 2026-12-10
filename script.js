@@ -299,6 +299,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   });
 
+  // Op de openbare GitHub Pages-demo betekent uitloggen: het intranet verlaten.
+  const intranetLogout=document.querySelector('#intranet-logout');
+  if(intranetLogout){
+    intranetLogout.addEventListener('click',()=>{
+      window.location.assign('index.html');
+    });
+  }
+
   // Contactformulier: opent een ingevulde e-mail in het eigen e-mailprogramma.
   const contactForm=document.querySelector('#contact-form');
   if(contactForm){

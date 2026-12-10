@@ -44,36 +44,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   updateBackToTop();
   backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
-  const login=document.querySelector('#intranet-login');
-  if(login){
-    const gate=document.querySelector('#intranet-gate');
-    const content=document.querySelector('#intranet-content');
-    const feedback=document.querySelector('#login-feedback');
-    const passwordInput=document.querySelector('#intranet-password');
-    const passwordToggle=document.querySelector('#toggle-intranet-password');
-    const storageKey='novi-intranet-unlocked';
-    const unlock=()=>{gate.hidden=true;content.hidden=false;sessionStorage.setItem(storageKey,'true');};
-    const lock=()=>{content.hidden=true;gate.hidden=false;sessionStorage.removeItem(storageKey);};
-    passwordToggle.addEventListener('click',()=>{
-      const showPassword=passwordInput.type==='password';
-      passwordInput.type=showPassword?'text':'password';
-      passwordToggle.setAttribute('aria-pressed',String(showPassword));
-      passwordToggle.setAttribute('aria-label',showPassword?'Verberg wachtwoord':'Toon wachtwoord');
-      passwordToggle.classList.toggle('is-visible',showPassword);
-    });
-    if(sessionStorage.getItem(storageKey)==='true') unlock();
-    login.addEventListener('submit',event=>{
-      event.preventDefault();
-      if(passwordInput.value==='WACHTWOORD'){
-        feedback.textContent='';
-        unlock();
-      }else{
-        feedback.textContent='Het wachtwoord klopt niet. Probeer het opnieuw.';
-      }
-    });
-    document.querySelector('#intranet-logout').addEventListener('click',lock);
-  }
-
   const calculator=document.querySelector('#borrowing-capacity-form');
   if(calculator){
     const incomeMode=document.querySelector('#income-mode');
@@ -177,4 +147,52 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
     });
   }
+
+  // Novi: lokale kennisbank-assistent. Dit is geen externe generatieve AI-koppeling.
+  document.querySelectorAll('[data-novi-chat]').forEach(chat=>{
+    const messages=chat.querySelector('[data-chat-messages]');
+    const form=chat.querySelector('[data-chat-form]');
+    const input=chat.querySelector('[data-chat-input]');
+    const addMessage=(value,kind)=>{
+      const item=document.createElement('div');
+      item.className='novi-message novi-message-'+kind;
+      item.textContent=value;
+      messages.append(item);
+      messages.scrollTop=messages.scrollHeight;
+    };
+    const answer=question=>{
+      const q=question.toLowerCase();
+      if(/risico|verlies|veilig/.test(q)) return 'Beleggen brengt risico’s met zich mee. Je kunt (een deel van) je inleg verliezen. Verdiep je in spreiding, kosten en je risicoprofiel en beleg alleen met geld dat je langere tijd kunt missen.';
+      if(/begin|start|hoe werkt|beleggen/.test(q)) return 'Beleggen betekent dat je geld investeert, bijvoorbeeld in aandelen of obligaties, met als doel op lange termijn vermogen op te bouwen. De waarde kan stijgen én dalen. Novi geeft informatie en verwijst voor het daadwerkelijk beleggen door naar erkende partijen.';
+      if(/hypotheek|lenen|leencapaciteit|eigen vermogen/.test(q)) return 'Op onze hypotheekpagina vind je informatie en een indicatieve rekentool voor je leencapaciteit. De uitkomst is geen bindend hypotheekadvies. Bekijk de pagina Hypotheken of plan een persoonlijk gesprek.';
+      if(/kosten|tarief|prijs/.test(q)) return 'Onze tarieven en de bijbehorende dienstverlening vind je op de pagina Tarieven. In een oriënterend gesprek kunnen we toelichten welke dienstverlening bij je vraag past.';
+      if(/contact|afspraak|gesprek|mail|telefoon/.test(q)) return 'Je kunt contact opnemen via contact@novifuturefinance.info of via onze contactpagina. Novi Future Finance is gevestigd in Den Haag.';
+      if(/duurzaam|energie|energielabel/.test(q)) return 'Bij duurzaam wonen kunnen energielabels en energiebesparende maatregelen invloed hebben op financieringsmogelijkheden. Bekijk onze pagina Duurzaamheid voor meer informatie.';
+      return 'Daar heb ik nog geen specifiek antwoord op. Bekijk onze pagina’s Beleggen, Hypotheken en Tarieven, of mail naar contact@novifuturefinance.info. Ik geef geen persoonlijk of bindend financieel advies.';
+    };
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const question=input.value.trim();
+      if(!question) return;
+      addMessage(question,'user');
+      input.value='';
+      addMessage(answer(question),'bot');
+    });
+  });
+
+  // Contactformulier: opent een ingevulde e-mail in het eigen e-mailprogramma.
+  const contactForm=document.querySelector('#contact-form');
+  if(contactForm){
+    contactForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!contactForm.reportValidity()) return;
+      const name=document.querySelector('#name').value.trim();
+      const email=document.querySelector('#email').value.trim();
+      const message=document.querySelector('#message').value.trim();
+      const subject=encodeURIComponent('Bericht via de website - '+name);
+      const body=encodeURIComponent('Naam: '+name+'\nE-mailadres: '+email+'\n\nBericht:\n'+message);
+      window.location.href='mailto:contact@novifuturefinance.info?subject='+subject+'&body='+body;
+    });
+  }
+
 });

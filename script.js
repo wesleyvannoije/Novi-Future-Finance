@@ -153,6 +153,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     const messages=chat.querySelector('[data-chat-messages]');
     const form=chat.querySelector('[data-chat-form]');
     const input=chat.querySelector('[data-chat-input]');
+    const panel=chat.querySelector('[data-chat-panel]');
+    const toggle=chat.querySelector('[data-chat-toggle]');
+    const close=chat.querySelector('[data-chat-close]');
+    const setOpen=open=>{
+      panel.hidden=!open;
+      toggle.setAttribute('aria-expanded',String(open));
+      if(open) input.focus();
+    };
+    toggle.addEventListener('click',()=>setOpen(panel.hidden));
+    close.addEventListener('click',()=>setOpen(false));
+
     const addMessage=(value,kind)=>{
       const item=document.createElement('div');
       item.className='novi-message novi-message-'+kind;

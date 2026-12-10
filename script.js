@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   }
 
-  // Novi: lokale kennisbank-assistent. Dit is geen externe generatieve AI-koppeling.
+  // Novi: gesprek en chatvenster blijven bewaard bij navigeren tussen pagina's.
   document.querySelectorAll('[data-novi-chat]').forEach(chat=>{
     const messages=chat.querySelector('[data-chat-messages]');
     const form=chat.querySelector('[data-chat-form]');
@@ -156,31 +156,73 @@ document.addEventListener('DOMContentLoaded',()=>{
     const panel=chat.querySelector('[data-chat-panel]');
     const toggle=chat.querySelector('[data-chat-toggle]');
     const close=chat.querySelector('[data-chat-close]');
-    const setOpen=open=>{
-      panel.hidden=!open;
-      toggle.setAttribute('aria-expanded',String(open));
-      if(open) input.focus();
-    };
-    toggle.addEventListener('click',()=>setOpen(panel.hidden));
-    close.addEventListener('click',()=>setOpen(false));
+    const STORAGE_KEY='novi-chat-session-v2';
+    let conversation=[];
+    try{
+      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+      if(Array.isArray(saved)) conversation=saved.filter(item=>item&&['user','bot'].includes(item.kind)&&typeof item.text==='string').slice(-40);
+    }catch(error){ conversation=[]; }
 
-    const addMessage=(value,kind)=>{
+    const saveConversation=()=>{
+      try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(conversation.slice(-40))); }catch(error){}
+    };
+    const addMessage=(value,kind,save=true)=>{
       const item=document.createElement('div');
       item.className='novi-message novi-message-'+kind;
       item.textContent=value;
       messages.append(item);
       messages.scrollTop=messages.scrollHeight;
+      if(save){ conversation.push({text:value,kind}); conversation=conversation.slice(-40); saveConversation(); }
+    };
+    const renderConversation=()=>{
+      messages.replaceChildren();
+      if(!conversation.length){
+        addMessage('Hoi! Ik ben Novi. Waar kan ik je mee helpen? Stel gerust een vraag over hypotheken, beleggen, duurzaamheid of onze dienstverlening.','bot');
+        return;
+      }
+      conversation.forEach(message=>addMessage(message.text,message.kind,false));
+      messages.scrollTop=messages.scrollHeight;
+    };
+    const setOpen=open=>{
+      panel.hidden=!open;
+      toggle.setAttribute('aria-expanded',String(open));
+      try{ localStorage.setItem('novi-chat-open',open?'1':'0'); }catch(error){}
+      if(open) input.focus();
+    };
+    toggle.addEventListener('click',()=>setOpen(panel.hidden));
+    close.addEventListener('click',()=>setOpen(false));
+
+    const topicOf=text=>{
+      const q=text.toLowerCase();
+      if(/hypotheek|lenen|leencapaciteit|eigen vermogen|woning/.test(q)) return 'hypotheek';
+      if(/beleg|aandeel|obligatie|rendement|risico|verlies/.test(q)) return 'beleggen';
+      if(/duurzaam|energie|energielabel/.test(q)) return 'duurzaamheid';
+      if(/kosten|tarief|prijs/.test(q)) return 'tarieven';
+      if(/contact|afspraak|gesprek|mail|telefoon/.test(q)) return 'contact';
+      return '';
     };
     const answer=question=>{
       const q=question.toLowerCase();
-      if(/risico|verlies|veilig/.test(q)) return 'Beleggen brengt risico’s met zich mee. Je kunt (een deel van) je inleg verliezen. Verdiep je in spreiding, kosten en je risicoprofiel en beleg alleen met geld dat je langere tijd kunt missen.';
-      if(/begin|start|hoe werkt|beleggen/.test(q)) return 'Beleggen betekent dat je geld investeert, bijvoorbeeld in aandelen of obligaties, met als doel op lange termijn vermogen op te bouwen. De waarde kan stijgen én dalen. Novi geeft informatie en verwijst voor het daadwerkelijk beleggen door naar erkende partijen.';
-      if(/hypotheek|lenen|leencapaciteit|eigen vermogen/.test(q)) return 'Op onze hypotheekpagina vind je informatie en een indicatieve rekentool voor je leencapaciteit. De uitkomst is geen bindend hypotheekadvies. Bekijk de pagina Hypotheken of plan een persoonlijk gesprek.';
-      if(/kosten|tarief|prijs/.test(q)) return 'Onze tarieven en de bijbehorende dienstverlening vind je op de pagina Tarieven. In een oriënterend gesprek kunnen we toelichten welke dienstverlening bij je vraag past.';
-      if(/contact|afspraak|gesprek|mail|telefoon/.test(q)) return 'Je kunt contact opnemen via contact@novifuturefinance.info of via onze contactpagina. Novi Future Finance is gevestigd in Den Haag.';
-      if(/duurzaam|energie|energielabel/.test(q)) return 'Bij duurzaam wonen kunnen energielabels en energiebesparende maatregelen invloed hebben op financieringsmogelijkheden. Bekijk onze pagina Duurzaamheid voor meer informatie.';
-      return 'Daar heb ik nog geen specifiek antwoord op. Bekijk onze pagina’s Beleggen, Hypotheken en Tarieven, of mail naar contact@novifuturefinance.info. Ik geef geen persoonlijk of bindend financieel advies.';
+      const previousUser=conversation.filter(item=>item.kind==='user').slice(-2);
+      const previousTopic=previousUser.length?topicOf(previousUser[previousUser.length-1].text):'';
+      const followUp=/^(waarom|hoezo|hoe dan|wat bedoel je|vertel meer|kun je dat uitleggen|en dan|en als dat|wat als|dus|ok[eé]?|ja|nee|duidelijk)[?!., ]*$/i.test(question.trim());
+      if(followUp&&previousTopic==='beleggen') return 'Ik doelde op de risico’s van beleggen: je inleg is niet gegarandeerd. De waarde kan schommelen en je kunt verlies maken. Door je beleggingen te spreiden en een lange horizon te hanteren kun je risico’s beheersen, maar niet uitsluiten. Welk onderdeel wil je verder uitdiepen?';
+      if(followUp&&previousTopic==='hypotheek') return 'Ik bedoelde dat je leencapaciteit afhangt van meerdere factoren, zoals inkomen, rente, looptijd en financiële verplichtingen. Ook eigen geld kan invloed hebben op het totale budget voor een woning. Wil je meer weten over de berekening of over eigen vermogen?';
+      if(followUp&&previousTopic==='duurzaamheid') return 'Ik bedoelde dat verduurzaming, bijvoorbeeld isolatie of zonnepanelen, gevolgen kan hebben voor je woonlasten en soms voor de financieringsmogelijkheden. De precieze mogelijkheden hangen af van je situatie en de actuele regels.';
+      if(followUp&&previousTopic==='tarieven') return 'Ik bedoelde dat de kosten afhangen van welke dienstverlening je nodig hebt. Op de pagina Tarieven staat het overzicht; in een kennismaking kunnen we uitleggen wat bij jouw vraag past.';
+      if(followUp&&previousTopic==='contact') return 'Je kunt ons bereiken via contact@novifuturefinance.info of via het contactformulier. We zijn gevestigd in Den Haag.';
+      if(/risico|verlies|veilig/.test(q)) return 'Beleggen brengt risico’s met zich mee. Je kunt (een deel van) je inleg verliezen. Verdiep je in spreiding, kosten en je risicoprofiel en beleg alleen met geld dat je langere tijd kunt missen. Wil je weten hoe je risico’s kunt spreiden?';
+      if(/begin|start|hoe werkt|beleggen/.test(q)) return 'Beleggen betekent dat je geld investeert, bijvoorbeeld in aandelen of obligaties, met als doel op lange termijn vermogen op te bouwen. De waarde kan stijgen én dalen. Novi geeft algemene informatie; bekijk ook onze pagina Beleggen. Heb je al een bepaald doel of wil je eerst de basis begrijpen?';
+      if(/hypotheek|lenen|leencapaciteit|eigen vermogen|woning/.test(q)) return 'Op onze hypotheekpagina vind je informatie en een indicatieve rekentool voor je leencapaciteit. De uitkomst is geen bindend hypotheekadvies. De berekening hangt onder meer af van inkomen, rente, verplichtingen en eigen vermogen. Gaat je vraag over de rekentool of over het kopen van een woning?';
+      if(/kosten|tarief|prijs/.test(q)) return 'Onze tarieven en de bijbehorende dienstverlening vind je op de pagina Tarieven. In een oriënterend gesprek kunnen we toelichten welke dienstverlening bij je vraag past. Zoek je de kosten voor hypotheekadvies of beleggingsadvies?';
+      if(/contact|afspraak|gesprek|mail|telefoon/.test(q)) return 'Je kunt contact opnemen via contact@novifuturefinance.info of via onze contactpagina. Novi Future Finance is gevestigd in Den Haag. Waarmee kunnen we je helpen?';
+      if(/duurzaam|energie|energielabel/.test(q)) return 'Bij duurzaam wonen kunnen energielabels en energiebesparende maatregelen invloed hebben op financieringsmogelijkheden. Bekijk onze pagina Duurzaamheid voor meer informatie. Wil je meer weten over energielabels of verduurzamen?';
+      if(/hallo|hoi|goedemorgen|goedemiddag|goedenavond/.test(q)) return 'Hoi! Leuk dat je er bent. Waar ben je benieuwd naar: hypotheken, beleggen, duurzaamheid of onze dienstverlening?';
+      return 'Bedankt voor je vraag! Ik kan je op dit moment vooral helpen met algemene informatie over hypotheken, beleggen, duurzaamheid, tarieven en contact. Kun je iets meer vertellen of aangeven op welk onderwerp je vraag betrekking heeft? Je kunt ook mailen naar contact@novifuturefinance.info. Ik geef geen persoonlijk of bindend financieel advies.';
     };
+
+    renderConversation();
+    try{ if(localStorage.getItem('novi-chat-open')==='1') setOpen(true); }catch(error){}
     form.addEventListener('submit',event=>{
       event.preventDefault();
       const question=input.value.trim();

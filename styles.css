@@ -129,3 +129,23 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 .novi-chat-panel .novi-chat-form .btn{flex:0 0 auto}
 .novi-chat-panel .novi-chat-disclaimer{margin:0;padding:0 12px 12px;color:var(--muted,#66756d);font-size:10px;line-height:1.45}
 @media(max-width:480px){.novi-floating{right:12px;bottom:12px}.novi-launcher{padding:8px 14px 8px 8px}.novi-launcher-icon{width:34px;height:34px}.novi-chat-panel{right:-2px;bottom:60px;width:calc(100vw - 24px);height:min(500px,calc(100vh - 100px))}}
+
+/* Box 3-rekentool: responsieve invoer- en resultaatkaarten */
+.box3-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin:18px 0 22px}
+.box3-input-grid>div{min-width:0}
+.box3-input-grid label{display:block;margin-bottom:7px;color:var(--navy);font-size:13px;font-weight:700}
+.box3-input-grid input,.box3-input-grid select{width:100%}
+.box3-results{margin-top:24px}
+.box3-summary{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#f7faf7;color:var(--muted);font-size:13px}
+.box3-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.box3-result-card{padding:22px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.box3-result-card h3{margin:0 0 15px;color:var(--navy);font:800 21px Manrope,sans-serif}
+.box3-result-card p{display:flex;justify-content:space-between;gap:14px;margin:9px 0;color:var(--muted);font-size:13px}
+.box3-result-card p strong{color:var(--ink);text-align:right}
+.box3-result-card .box3-net{margin:15px -8px 10px;padding:13px 8px;border-radius:8px;background:var(--mint);color:var(--navy);font-weight:800}
+.box3-result-card .box3-net strong{font-size:18px;color:var(--navy)}
+.box3-interpretation{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:#f7faf7}
+.box3-interpretation h3{margin:0 0 12px;color:var(--navy);font:800 19px Manrope,sans-serif}
+.box3-interpretation p{color:var(--muted);font-size:14px}
+.box3-warning{padding:13px 15px;border-left:4px solid #d59a32;background:#fff7e8;color:#704b12!important}
+@media(max-width:760px){.box3-input-grid,.box3-results-grid{grid-template-columns:1fr}.box3-result-card p{align-items:flex-start}}

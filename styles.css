@@ -122,7 +122,7 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 .novi-chat-header div{display:flex;flex-direction:column;gap:3px}
 .novi-chat-header strong{font-size:17px}
 .novi-chat-header span{font-size:11px;opacity:.82}
-.novi-chat-header button{border:0;background:transparent;color:#fff;font-size:27px;line-height:1;cursor:pointer}
+.novi-chat-header button{border:0;background:transparent;color:#fff;font-size:27px;line-height:1;cursor:pointer}.novi-chat-header .novi-chat-reset{margin-left:auto;margin-right:10px;padding:7px 10px;border:1px solid rgba(255,255,255,.42);border-radius:7px;font:600 11px 'DM Sans',sans-serif;white-space:nowrap;opacity:.95}.novi-chat-header .novi-chat-reset:hover{background:rgba(255,255,255,.12)}
 .novi-chat-panel .novi-chat-messages{flex:1;min-height:0;max-height:none;overflow-y:auto;padding:16px}
 .novi-chat-panel .novi-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line,#dce5df)}
 .novi-chat-panel .novi-chat-form input{flex:1;min-width:0;width:100%;margin:0;padding:11px;border:1px solid #d7e0da;border-radius:8px;font:inherit}

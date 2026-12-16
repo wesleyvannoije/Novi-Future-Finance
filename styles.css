@@ -218,3 +218,12 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
   box-shadow:none;
   transform:translateY(-2px);
 }
+
+
+/* Intranet: titel en omschrijving vormen per document één tekstblok */
+.intranet-content .doc{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.intranet-content .doc-info{display:grid;gap:5px;flex:1;min-width:0}
+.intranet-content .doc-info strong{display:block;margin:0}
+.intranet-content .doc-info span{display:block;margin:0;font-size:12px;line-height:1.5;color:#788781;font-weight:500}
+.intranet-content .doc>.btn{flex:0 0 180px}
+@media(max-width:760px){.intranet-content .doc{align-items:flex-start;flex-direction:column;gap:10px}.intranet-content .doc-info{width:100%}.intranet-content .doc>.btn{flex:0 0 auto}}

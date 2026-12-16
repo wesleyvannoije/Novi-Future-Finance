@@ -1,0 +1,22 @@
+/* Uniforme documentopmaak Novi Future Finance */
+:root{--doc-ink:#26352f;--doc-muted:#68786f;--doc-green:#174b3a;--doc-line:#dce6df;--doc-soft:#f3f7f3;--doc-white:#fff}
+body{margin:0;background:#f5f7f4;color:var(--doc-ink);font:16px/1.72 'DM Sans',Arial,sans-serif}
+body>main,.document-shell{box-sizing:border-box;width:min(980px,calc(100% - 40px));margin:42px auto;padding:clamp(24px,5vw,54px);background:var(--doc-white);border:1px solid var(--doc-line);border-radius:16px;box-shadow:0 12px 34px rgba(20,50,35,.06)}
+.document-meta,.meta{display:block;margin:0 0 24px;padding:0 0 14px;border-bottom:1px solid var(--doc-line);color:var(--doc-muted);font-size:12px;font-weight:700;letter-spacing:.04em}
+h1,h2,h3{color:var(--doc-green);font-family:Manrope,'DM Sans',Arial,sans-serif;line-height:1.28}
+h1{margin:0 0 26px;font-size:clamp(28px,4vw,38px);letter-spacing:-.7px}
+h2{margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--doc-line);font-size:22px}
+h3{margin:22px 0 8px;font-size:17px}
+p{margin:10px 0 16px}
+li{margin:7px 0;padding-left:3px}
+ul,ol{padding-left:24px;margin:12px 0 20px}
+table{width:100%;margin:18px 0 24px;border-collapse:separate;border-spacing:0;border:1px solid var(--doc-line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--doc-line);text-align:left;vertical-align:top}
+th{background:#eaf2ec;color:var(--doc-green);font-weight:800}
+tr:last-child td{border-bottom:0}
+.notice{margin:22px 0;padding:16px 18px;border:1px solid #d6e5d8;border-left:4px solid #6b9478;border-radius:8px;background:var(--doc-soft);color:#43564b}
+a{color:var(--doc-green);text-underline-offset:3px}
+.document-end{margin-top:34px;padding-top:14px;border-top:1px solid var(--doc-line);color:var(--doc-muted);font-size:12px}
+.agreement{max-width:none;margin:0 auto}.agreement .card{margin:18px 0;padding:22px 24px;border:1px solid var(--doc-line);border-radius:12px;background:#fff;box-shadow:none}.agreement h2{margin:0 0 12px;padding:0;border:0}.agreement h3{margin:18px 0 8px}.agreement p,.agreement li{line-height:1.72}.agreement .fill{display:inline-block;min-width:190px;border-bottom:1px solid #8b9690;height:1.4em;vertical-align:bottom}.agreement .wide{min-width:320px}.agreement .signature{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px}.agreement .signature div{border-top:1px solid #68756e;padding-top:8px;min-height:70px}.agreement .muted{font-size:.92rem;color:#5c6962}
+@media(max-width:650px){body>main,.document-shell{width:calc(100% - 20px);margin:10px auto;padding:22px 18px}table{display:block;overflow-x:auto;white-space:normal}.agreement .fill{min-width:130px}.agreement .wide{min-width:200px}.agreement .signature{grid-template-columns:1fr}.agreement .card{padding:18px}}
+@media print{body{background:#fff}body>main,.document-shell{width:auto;margin:0;padding:0;border:0;box-shadow:none}.agreement .card{break-inside:avoid}.agreement h2{break-after:avoid}}

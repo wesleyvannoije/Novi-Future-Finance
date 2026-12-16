@@ -227,3 +227,12 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 .intranet-content .doc-info span{display:block;margin:0;font-size:12px;line-height:1.5;color:#788781;font-weight:500}
 .intranet-content .doc>.btn{flex:0 0 180px}
 @media(max-width:760px){.intranet-content .doc{align-items:flex-start;flex-direction:column;gap:10px}.intranet-content .doc-info{width:100%}.intranet-content .doc>.btn{flex:0 0 auto}}
+
+
+/* Intranet: wachtwoord standaard gemaskeerd met een oogknop om te tonen. */
+.password-field{position:relative;display:flex;align-items:center;width:100%;max-width:420px}
+.password-field input{width:100%;padding-right:52px}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;padding:7px;border:0;border-radius:6px;background:transparent;color:#718078;cursor:pointer}
+.password-toggle:hover{background:#edf3ee;color:var(--green-dark)}
+.password-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.password-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

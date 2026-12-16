@@ -166,8 +166,7 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 /* Intranet: uniforme knoppen in dezelfde stijl als de homepage */
 .intranet-content .doc .btn,
 .intranet-content .doc-service-actions .btn,
-.intranet-content .doc-workbook-actions .btn,
-.intranet-toolbar .btn{
+.intranet-content .doc-workbook-actions .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -188,8 +187,7 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 }
 .intranet-content .doc .btn:hover,
 .intranet-content .doc-service-actions .btn:hover,
-.intranet-content .doc-workbook-actions .btn:hover,
-.intranet-toolbar .btn:hover{
+.intranet-content .doc-workbook-actions .btn:hover{
   background:#fff;
   color:var(--green-dark);
   border-color:#fff;
@@ -199,6 +197,24 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 @media(max-width:760px){
   .intranet-content .doc .btn,
   .intranet-content .doc-service-actions .btn,
-  .intranet-content .doc-workbook-actions .btn,
-  .intranet-toolbar .btn{width:180px;min-width:180px}
+  .intranet-content .doc-workbook-actions .btn{width:180px;min-width:180px}
+}
+
+/* Uitloggen behoudt de oorspronkelijke secundaire knopstijl */
+.intranet-toolbar .btn.secondary{
+  width:auto;
+  min-width:0;
+  min-height:0;
+  padding:12px 19px;
+  background:transparent;
+  color:var(--navy);
+  border:1px solid #bdccc1;
+  white-space:nowrap;
+}
+.intranet-toolbar .btn.secondary:hover{
+  background:var(--mint);
+  color:var(--navy);
+  border-color:#bdccc1;
+  box-shadow:none;
+  transform:translateY(-2px);
 }

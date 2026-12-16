@@ -236,3 +236,11 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 .password-toggle:hover{background:#edf3ee;color:var(--green-dark)}
 .password-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .password-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Box 3: forfaitaire percentages als overzichtelijke kaarten. */
+.box3-forfait-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 24px}
+.box3-forfait-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:150px;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#f7fbf7,#edf5ee)}
+.box3-forfait-card span{font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+.box3-forfait-card strong{font:800 clamp(28px,3vw,36px)/1 Manrope,sans-serif;color:var(--green-dark);letter-spacing:-1px}
+.box3-forfait-card small{font-size:11px;color:var(--muted)}
+@media(max-width:760px){.box3-forfait-grid{grid-template-columns:1fr}.box3-forfait-card{min-height:125px}}

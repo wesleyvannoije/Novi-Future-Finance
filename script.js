@@ -248,6 +248,24 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   });
 
+  // Intranetdemonstratie: vooraf ingevuld wachtwoord geeft toegang tot de documenten.
+  const intranetLogin=document.querySelector('#intranet-login-form');
+  if(intranetLogin){
+    const gate=document.querySelector('#intranet-gate');
+    const content=document.querySelector('#intranet-content');
+    const password=document.querySelector('#intranet-password');
+    const feedback=document.querySelector('#intranet-login-feedback');
+    intranetLogin.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(password.value.trim()==='WACHTWOORD'){
+        gate.hidden=true;
+        content.hidden=false;
+      }else{
+        feedback.textContent='Het wachtwoord is niet juist. Probeer het opnieuw.';
+      }
+    });
+  }
+
   // Op de openbare GitHub Pages-demo betekent uitloggen: het intranet verlaten.
   const intranetLogout=document.querySelector('#intranet-logout');
   if(intranetLogout){

@@ -145,3 +145,44 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 .fund-details{margin-top:auto;border-top:1px solid var(--line)}.fund-details summary{display:flex;align-items:center;justify-content:space-between;padding:18px 25px;color:var(--navy);font-weight:800;cursor:pointer;list-style:none}.fund-details summary::-webkit-details-marker{display:none}.fund-details summary:after{content:"+";font-size:22px;color:var(--green-dark)}.fund-details[open] summary:after{content:"−"}.fund-details p{margin:0;padding:0 25px 22px;color:var(--muted);font-size:13px;line-height:1.65}
 .manager-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 24px}.manager-intro>div,.provider-conclusion{padding:18px 20px;border:1px solid var(--line);border-radius:13px;background:#fff}.manager-intro strong,.provider-conclusion strong{color:var(--navy);font-weight:800}.manager-intro p,.provider-conclusion p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6}.fund-disclaimer{margin:18px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.provider-tag{display:inline-flex;padding:6px 10px;border-radius:999px;background:#e8f2ea;color:var(--green-dark);font-size:11px;font-weight:700}.provider-conclusion{margin-top:20px}
 @media(max-width:760px){.fund-grid,.manager-intro{grid-template-columns:1fr}.fund-card-top{padding:20px 18px 0}.fund-description{margin:17px 18px}.fund-metrics{margin:0 18px 16px;gap:7px}.fund-metrics>div{padding:11px 9px}.fund-metrics span{font-size:10px}.fund-risk{padding:0 18px 17px}.fund-details summary{padding:16px 18px}.fund-details p{padding:0 18px 18px}}
+
+
+/* Intranet: uniforme knoppen in dezelfde stijl als de homepage */
+.intranet-content .doc .btn,
+.intranet-content .doc-service-actions .btn,
+.intranet-content .doc-workbook-actions .btn,
+.intranet-toolbar .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:180px;
+  min-width:180px;
+  min-height:46px;
+  padding:12px 16px;
+  box-sizing:border-box;
+  background:var(--green);
+  color:var(--green-dark);
+  border:1px solid var(--green);
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.25;
+  text-align:center;
+  white-space:normal;
+}
+.intranet-content .doc .btn:hover,
+.intranet-content .doc-service-actions .btn:hover,
+.intranet-content .doc-workbook-actions .btn:hover,
+.intranet-toolbar .btn:hover{
+  background:#fff;
+  color:var(--green-dark);
+  border-color:#fff;
+  box-shadow:0 8px 20px rgba(11,87,40,.16);
+}
+.intranet-content .doc{align-items:center}
+@media(max-width:760px){
+  .intranet-content .doc .btn,
+  .intranet-content .doc-service-actions .btn,
+  .intranet-content .doc-workbook-actions .btn,
+  .intranet-toolbar .btn{width:180px;min-width:180px}
+}

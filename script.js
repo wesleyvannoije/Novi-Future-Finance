@@ -248,6 +248,18 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   });
 
+  // Toon/verberg het vooraf ingevulde intranetwachtwoord met het oogicoon.
+  const passwordToggle=document.querySelector('#password-toggle');
+  if(passwordToggle){
+    const password=document.querySelector('#intranet-password');
+    passwordToggle.addEventListener('click',()=>{
+      const show=password.type==='password';
+      password.type=show?'text':'password';
+      passwordToggle.setAttribute('aria-pressed',String(show));
+      passwordToggle.setAttribute('aria-label',show?'Wachtwoord verbergen':'Wachtwoord tonen');
+    });
+  }
+
   // Intranetdemonstratie: vooraf ingevuld wachtwoord geeft toegang tot de documenten.
   const intranetLogin=document.querySelector('#intranet-login-form');
   if(intranetLogin){

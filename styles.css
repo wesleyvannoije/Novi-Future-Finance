@@ -17,17 +17,17 @@ footer{background:#0b5728;color:#ddefe1;padding:54px 0 24px}.footer-grid{display
 
 /* Heldere, responsive prijzentabel */
 .pricing-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 34px rgba(16,43,53,.07);margin-top:24px}
-.pricing-table{width:100%;border-collapse:separate;border-spacing:0;min-width:720px}
+.pricing-table{width:100%;border-collapse:separate;border-spacing:0;min-width:0;table-layout:fixed}
 .pricing-table th{background:var(--navy);color:#fff;text-align:left;padding:19px 22px;font:700 13px Manrope,sans-serif;letter-spacing:.03em}
 .pricing-table th:first-child{border-top-left-radius:14px}.pricing-table th:last-child{border-top-right-radius:14px}
 .pricing-table td{padding:22px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);font-size:14px;line-height:1.65}
 .pricing-table tbody tr:last-child td{border-bottom:0}
 .pricing-table tbody tr:nth-child(even){background:#f7faf6}
-.pricing-table td:first-child{width:25%;color:var(--navy)}
-.pricing-table td:nth-child(2){width:49%}
-.pricing-table td:last-child{width:26%;background:rgba(235,243,233,.55)}
-.pricing-amount{display:block;color:var(--green-dark);font:800 23px/1.2 Manrope,sans-serif;white-space:nowrap}
-.pricing-unit{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.4}
+.pricing-table td:first-child{width:52%;color:var(--navy);font-weight:700}
+.pricing-table td:nth-child(2){width:48%}
+.pricing-table td:last-child{background:rgba(235,243,233,.55)}
+
+
 .pricing-example{margin:16px 2px 0;color:var(--muted);font-size:13px}
 
 @media(max-width:760px){.container{width:min(100% - 36px,1180px)}.topbar .container{justify-content:center;text-align:center}.topbar span:last-child{display:none}.nav{min-height:70px}.brand img{width:42px;height:42px}.brand strong{font-size:13px}.brand small{font-size:8px}.hero{padding:64px 0 62px}.hero-inner{grid-template-columns:1fr;gap:30px}.hero-image{width:min(100%,480px);aspect-ratio:16/10;margin:0 auto}.hero h1{letter-spacing:-1.6px}.hero p{font-size:16px}.page-hero{padding:48px 0}.page-hero h1{letter-spacing:-1.2px}.section{padding:56px 0}.grid,.grid.two,.split,.contact-grid,.footer-grid{grid-template-columns:1fr}.split{gap:28px}.visual{min-height:230px}.visual img{max-height:180px}.cta{padding:27px;align-items:flex-start;flex-direction:column}.card{padding:23px}.footer-grid{gap:25px}}
